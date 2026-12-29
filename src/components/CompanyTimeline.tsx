@@ -2,6 +2,7 @@ import { AlertCircle, AlertTriangle, Calendar, Clock, GitCompare, Users } from '
 import type { CompanyIntelligence, DisplayUnit, ScenarioMode, YearSummary } from '../types/filings';
 import { formatDisplayDate } from '../normalisation/dates';
 import { formatInr, formatPercent, formatRawAmount } from '../normalisation/units';
+import { Reveal } from './Reveal';
 
 interface CompanyTimelineProps {
   intel: CompanyIntelligence;
@@ -56,7 +57,7 @@ export function CompanyTimeline({ intel, displayUnit, scenario }: CompanyTimelin
       </div>
 
       <div className="relative space-y-3 before:absolute before:bottom-4 before:left-[15px] before:top-4 before:hidden before:w-px before:bg-slate-200 sm:before:block">
-        {intel.years.map((y) => {
+        {intel.years.map((y, idx) => {
           const fin = y[scenario];
           const isLoss = (fin.profitInr ?? 0) < 0;
           const borderClass = y.hasSuspectedUnitError
@@ -76,12 +77,13 @@ export function CompanyTimeline({ intel, displayUnit, scenario }: CompanyTimelin
                 : 'bg-teal-700 ring-teal-100';
 
           return (
-            <div key={y.financialYear} className="relative sm:pl-10">
+            <Reveal key={y.financialYear} delayMs={Math.min(idx * 45, 220)}>
+            <div className="relative sm:pl-10">
               <span
-                className={`absolute left-[10px] top-6 hidden h-3 w-3 rounded-full ring-4 sm:block ${dotClass}`}
+                className={`absolute left-[10px] top-6 hidden h-3 w-3 rounded-full ring-4 transition-transform duration-300 sm:block ${dotClass}`}
                 aria-hidden="true"
               />
-              <article className={`rounded-2xl border p-4 shadow-xs sm:p-5 ${borderClass}`}>
+              <article className={`card-lift rounded-2xl border p-4 shadow-xs sm:p-5 ${borderClass}`}>
                 {/* Header row */}
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap items-center gap-2">
@@ -254,6 +256,7 @@ export function CompanyTimeline({ intel, displayUnit, scenario }: CompanyTimelin
                 )}
               </article>
             </div>
+            </Reveal>
           );
         })}
       </div>

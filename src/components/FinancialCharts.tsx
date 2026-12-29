@@ -106,6 +106,11 @@ function CustomTooltip({
 export function FinancialCharts({ intel, displayUnit, scenario }: FinancialChartsProps) {
   if (!intel.hasAnyAccounts) return null;
 
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animateCharts = !prefersReducedMotion;
+
   const divisor = UNIT_TO_INR[displayUnit];
   const unitLabel = UNIT_SHORT_LABEL[displayUnit];
 
@@ -161,10 +166,13 @@ export function FinancialCharts({ intel, displayUnit, scenario }: FinancialChart
         )}
       </div>
 
-      {/* Revenue + Profit Grid */}
+      {/* Revenue + Profit Grid — immediate staggered entrance so above-the-fold charts are never invisible */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Revenue Chart */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+        <div
+          className="animate-hero-in card-lift min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5"
+          style={{ animationDelay: '220ms' }}
+        >
           <div className="mb-3 flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold text-slate-900">Annual Revenue</h3>
@@ -198,7 +206,14 @@ export function FinancialCharts({ intel, displayUnit, scenario }: FinancialChart
                   tickFormatter={axisTickFormat}
                 />
                 <Tooltip content={<CustomTooltip displayUnit={displayUnit} scenario={scenario} />} />
-                <Bar dataKey="revenue" radius={[4, 4, 0, 0]} maxBarSize={44}>
+                <Bar
+                  dataKey="revenue"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={44}
+                  isAnimationActive={animateCharts}
+                  animationDuration={560}
+                  animationEasing="ease-out"
+                >
                   {data.map((entry) => (
                     <Cell
                       key={entry.fy}
@@ -219,7 +234,10 @@ export function FinancialCharts({ intel, displayUnit, scenario }: FinancialChart
         </div>
 
         {/* Net Profit / Loss Chart */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+        <div
+          className="animate-hero-in card-lift min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5"
+          style={{ animationDelay: '300ms' }}
+        >
           <div className="mb-3 flex items-center justify-between">
             <div>
               <h3 className="text-sm font-semibold text-slate-900">Net Profit &amp; Loss</h3>
@@ -252,7 +270,15 @@ export function FinancialCharts({ intel, displayUnit, scenario }: FinancialChart
                 />
                 <ReferenceLine y={0} stroke="#64748B" strokeWidth={1.2} />
                 <Tooltip content={<CustomTooltip displayUnit={displayUnit} scenario={scenario} />} />
-                <Bar dataKey="profit" radius={[4, 4, 4, 4]} maxBarSize={44}>
+                <Bar
+                  dataKey="profit"
+                  radius={[4, 4, 4, 4]}
+                  maxBarSize={44}
+                  isAnimationActive={animateCharts}
+                  animationDuration={600}
+                  animationBegin={70}
+                  animationEasing="ease-out"
+                >
                   {data.map((entry) => (
                     <Cell
                       key={entry.fy}
@@ -274,7 +300,10 @@ export function FinancialCharts({ intel, displayUnit, scenario }: FinancialChart
       </div>
 
       {/* Net Margin Trend (Unit-Invariant!) */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+      <div
+        className="animate-hero-in card-lift min-w-0 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5"
+        style={{ animationDelay: '360ms' }}
+      >
         <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-sm font-semibold text-slate-900">Net Profit Margin (%)</h3>
@@ -310,6 +339,9 @@ export function FinancialCharts({ intel, displayUnit, scenario }: FinancialChart
                 stroke="#0F172A"
                 strokeWidth={2}
                 connectNulls={false}
+                isAnimationActive={animateCharts}
+                animationDuration={720}
+                animationEasing="ease-out"
                 dot={{ r: 4, fill: '#0F766E', stroke: '#fff', strokeWidth: 2 }}
                 activeDot={{ r: 6, fill: '#0F172A' }}
               />

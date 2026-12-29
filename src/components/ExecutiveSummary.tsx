@@ -2,6 +2,7 @@ import { AlertTriangle, ArrowDownRight, ArrowUpRight, FileWarning, Info, ShieldA
 import type { CompanyIntelligence, DisplayUnit, ScenarioMode } from '../types/filings';
 import { formatDisplayDate } from '../normalisation/dates';
 import { formatInr, formatPercent } from '../normalisation/units';
+import { useAnimatedNumber } from './useAnimatedNumber';
 
 interface ExecutiveSummaryProps {
   intel: CompanyIntelligence;
@@ -16,6 +17,13 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
   const latestFin = latest ? latest[scenario] : null;
   const criticalCount = intel.anomalies.filter((a) => a.severity === 'critical').length;
   const highCount = intel.anomalies.filter((a) => a.severity === 'high').length;
+
+  // Smooth count-up / unit-switch interpolation for headline metrics
+  const animatedRevenue = useAnimatedNumber(latestFin?.revenueInr ?? null, 680);
+  const animatedProfit = useAnimatedNumber(latestFin?.profitInr ?? null, 680);
+  const animatedMultiple = useAnimatedNumber(headline.revenueMultiple, 640);
+  const animatedEquity = useAnimatedNumber(headline.totalEquityRaisedInr, 640);
+  const animatedScore = useAnimatedNumber(intel.dataQualityScore, 720);
 
   return (
     <section id="overview" className="space-y-5">
@@ -59,9 +67,12 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
       )}
 
       {/* Hero Editorial Briefing */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-7">
+      <div
+        className="animate-hero-in rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-7"
+        style={{ animationDelay: '40ms' }}
+      >
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl space-y-2.5">
+          <div className="min-w-0 max-w-3xl space-y-2.5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span className="rounded-full bg-teal-50 px-2.5 py-0.5 font-medium text-teal-800 ring-1 ring-teal-200/70">
                 1-Minute Executive Briefing
@@ -74,7 +85,7 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
                 {intel.validUniqueCount} active / {intel.totalRawRecords} raw filings
               </span>
             </div>
-            <h1 className="font-editorial text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="break-words font-editorial text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
               {intel.companyName}
             </h1>
             <p className="text-sm leading-relaxed text-slate-600 sm:text-[15px]">
@@ -94,7 +105,7 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
               </span>
               <div className="flex items-baseline gap-1.5">
                 <span className="tabular-nums text-2xl font-semibold text-slate-900">
-                  {intel.dataQualityScore}
+                  {animatedScore !== null ? Math.round(animatedScore) : intel.dataQualityScore}
                 </span>
                 <span className="text-xs text-slate-500">/ 100</span>
               </div>
@@ -121,7 +132,10 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
       {/* Headline KPI Cards */}
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         {/* KPI 1: Latest Revenue */}
-        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+        <div
+          className="animate-hero-in card-lift rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5"
+          style={{ animationDelay: '100ms' }}
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">
               Latest Revenue {latest ? `(FY ${latest.financialYear})` : ''}
@@ -129,7 +143,7 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
             <TrendingUp className="h-4 w-4 text-teal-700" aria-hidden="true" />
           </div>
           <p className="mt-2 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
-            {formatInr(latestFin?.revenueInr ?? null, displayUnit)}
+            {formatInr(animatedRevenue, displayUnit)}
           </p>
           <div className="mt-1.5 text-xs text-slate-600">
             {latestFin?.revenueChange.percent !== null && latestFin?.revenueChange.percent !== undefined ? (
@@ -154,7 +168,10 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
         </div>
 
         {/* KPI 2: Latest Profit & Margin */}
-        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+        <div
+          className="animate-hero-in card-lift rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5"
+          style={{ animationDelay: '160ms' }}
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">
               Net Profit {latest ? `(FY ${latest.financialYear})` : ''}
@@ -178,7 +195,7 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
               (latestFin?.profitInr ?? 0) < 0 ? 'text-rose-700' : 'text-slate-900'
             }`}
           >
-            {formatInr(latestFin?.profitInr ?? null, displayUnit)}
+            {formatInr(animatedProfit, displayUnit)}
           </p>
           <p className="mt-1.5 text-xs text-slate-600 tabular-nums">
             {headline.profitableYears} profitable · {headline.lossYears} loss{' '}
@@ -188,7 +205,10 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
         </div>
 
         {/* KPI 3: Full-Year Scale & CAGR */}
-        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+        <div
+          className="animate-hero-in card-lift rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5"
+          style={{ animationDelay: '220ms' }}
+        >
           <span className="text-xs font-medium text-slate-500">
             Full-Year Expansion
             {headline.firstFullAccountsYear && latest
@@ -196,7 +216,7 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
               : ''}
           </span>
           <p className="mt-2 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
-            {headline.revenueMultiple !== null ? `${headline.revenueMultiple.toFixed(1)}×` : '—'}
+            {animatedMultiple !== null ? `${animatedMultiple.toFixed(1)}×` : '—'}
           </p>
           <p className="mt-1.5 text-xs text-slate-600 tabular-nums">
             {headline.fullYearCagrPercent !== null
@@ -206,11 +226,14 @@ export function ExecutiveSummary({ intel, displayUnit, scenario, onScenarioChang
         </div>
 
         {/* KPI 4: Governance / Capital Snapshot */}
-        <div className="rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5">
+        <div
+          className="animate-hero-in card-lift rounded-xl border border-slate-200/90 bg-white p-4 shadow-xs sm:p-5"
+          style={{ animationDelay: '280ms' }}
+        >
           <span className="text-xs font-medium text-slate-500">Capital & Ownership</span>
           <p className="mt-2 tabular-nums text-2xl font-semibold tracking-tight text-slate-900">
             {headline.totalEquityRaisedInr !== null
-              ? formatInr(headline.totalEquityRaisedInr, displayUnit)
+              ? formatInr(animatedEquity, displayUnit)
               : headline.latestShareholderCount !== null
                 ? `${headline.latestShareholderCount} holders`
                 : '—'}

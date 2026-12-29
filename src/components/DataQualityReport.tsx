@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { CheckCircle2, ChevronDown, ChevronUp, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ShieldAlert } from 'lucide-react';
 import type { AnomalySeverity, CompanyIntelligence } from '../types/filings';
+import { Reveal } from './Reveal';
 
 interface DataQualityReportProps {
   intel: CompanyIntelligence;
@@ -100,12 +101,12 @@ export function DataQualityReport({ intel }: DataQualityReportProps) {
           </div>
 
           <div className="space-y-2.5">
-            {visible.map((anomaly) => {
+            {visible.map((anomaly, idx) => {
               const isOpen = expanded.has(anomaly.id);
               return (
+                <Reveal key={anomaly.id} delayMs={Math.min(idx * 35, 180)}>
                 <article
-                  key={anomaly.id}
-                  className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs"
+                  className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs transition-colors hover:border-slate-300"
                 >
                   <button
                     type="button"
@@ -127,52 +128,56 @@ export function DataQualityReport({ intel }: DataQualityReportProps) {
                         </span>
                       )}
                     </div>
-                    {isOpen ? (
-                      <ChevronUp className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-                    )}
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-300 ease-out ${
+                        isOpen ? 'rotate-180 text-teal-700' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
                   </button>
 
-                  {isOpen && (
-                    <div className="grid grid-cols-1 gap-3 border-t border-slate-100 bg-stone-50/60 px-4 py-4 text-xs sm:px-5 md:grid-cols-3">
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          What is wrong
-                        </p>
-                        <p className="mt-1 leading-relaxed text-slate-700">{anomaly.whatIsWrong}</p>
-                      </div>
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                          Why it matters
-                        </p>
-                        <p className="mt-1 leading-relaxed text-slate-700">{anomaly.whyItMatters}</p>
-                      </div>
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
-                          How handled
-                        </p>
-                        <p className="mt-1 leading-relaxed text-slate-800">{anomaly.howHandled}</p>
-                      </div>
-                      {(anomaly.affectedIds.length > 0 || anomaly.affectedYears.length > 0 || anomaly.details) && (
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-200/70 pt-2.5 text-[11px] text-slate-600 md:col-span-3">
-                          {anomaly.affectedIds.length > 0 && (
-                            <span>
-                              <strong className="text-slate-800">Filings:</strong>{' '}
-                              <span className="font-mono-id">{anomaly.affectedIds.join(', ')}</span>
-                            </span>
-                          )}
-                          {anomaly.affectedYears.length > 0 && (
-                            <span>
-                              <strong className="text-slate-800">FY:</strong> {anomaly.affectedYears.join(', ')}
-                            </span>
-                          )}
-                          {anomaly.details && <p className="w-full text-slate-600">{anomaly.details}</p>}
+                  <div className={`accordion-panel ${isOpen ? 'is-open' : ''}`} aria-hidden={!isOpen}>
+                    <div className="accordion-inner">
+                      <div className="grid grid-cols-1 gap-3 border-t border-slate-100 bg-stone-50/60 px-4 py-4 text-xs sm:px-5 md:grid-cols-3">
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            What is wrong
+                          </p>
+                          <p className="mt-1 leading-relaxed text-slate-700">{anomaly.whatIsWrong}</p>
                         </div>
-                      )}
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                            Why it matters
+                          </p>
+                          <p className="mt-1 leading-relaxed text-slate-700">{anomaly.whyItMatters}</p>
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
+                            How handled
+                          </p>
+                          <p className="mt-1 leading-relaxed text-slate-800">{anomaly.howHandled}</p>
+                        </div>
+                        {(anomaly.affectedIds.length > 0 || anomaly.affectedYears.length > 0 || anomaly.details) && (
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-slate-200/70 pt-2.5 text-[11px] text-slate-600 md:col-span-3">
+                            {anomaly.affectedIds.length > 0 && (
+                              <span>
+                                <strong className="text-slate-800">Filings:</strong>{' '}
+                                <span className="font-mono-id">{anomaly.affectedIds.join(', ')}</span>
+                              </span>
+                            )}
+                            {anomaly.affectedYears.length > 0 && (
+                              <span>
+                                <strong className="text-slate-800">FY:</strong> {anomaly.affectedYears.join(', ')}
+                              </span>
+                            )}
+                            {anomaly.details && <p className="w-full text-slate-600">{anomaly.details}</p>}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </article>
+                </Reveal>
               );
             })}
           </div>

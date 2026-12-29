@@ -1,5 +1,6 @@
 import { AlertCircle, CheckCircle2, Info, ShieldAlert } from 'lucide-react';
 import type { CompanyIntelligence, InsightItem, ScenarioMode } from '../types/filings';
+import { Reveal } from './Reveal';
 
 interface InsightsPanelProps {
   intel: CompanyIntelligence;
@@ -29,11 +30,12 @@ export function InsightsPanel({ intel, scenario }: InsightsPanelProps) {
       </div>
 
       <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-        {items.map((item) => {
+        {items.map((item, idx) => {
           const style = TONE_STYLE[item.tone];
           const Icon = style.icon;
           return (
-            <article key={item.id} className={`rounded-2xl border p-4 shadow-xs sm:p-5 ${style.bg}`}>
+            <Reveal key={item.id} delayMs={Math.min(idx * 45, 220)} className="h-full">
+            <article className={`card-lift h-full rounded-2xl border p-4 shadow-xs sm:p-5 ${style.bg}`}>
               <div className="flex items-start gap-3">
                 <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconColor}`} aria-hidden="true" />
                 <div className="min-w-0 flex-1 space-y-1.5">
@@ -53,6 +55,7 @@ export function InsightsPanel({ intel, scenario }: InsightsPanelProps) {
                 </div>
               </div>
             </article>
+            </Reveal>
           );
         })}
       </div>

@@ -187,7 +187,7 @@ export function FilingLedger({ intel, displayUnit }: FilingLedgerProps) {
                       </tr>
                       {isInspecting && (
                         <tr className="bg-slate-900">
-                          <td colSpan={8} className="px-4 py-3">
+                          <td colSpan={8} className="px-4 py-3 animate-drawer-in">
                             {f.statusReason && (
                               <p className="mb-2 text-xs text-amber-300">{f.statusReason}</p>
                             )}

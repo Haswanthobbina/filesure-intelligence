@@ -2,6 +2,7 @@ import { AlertTriangle, Building2, Landmark, UserCheck, UserMinus, UserPlus } fr
 import type { CompanyIntelligence, DisplayUnit } from '../types/filings';
 import { formatDisplayDate } from '../normalisation/dates';
 import { formatInr } from '../normalisation/units';
+import { Reveal } from './Reveal';
 
 interface CapitalAndGovernanceProps {
   intel: CompanyIntelligence;
@@ -27,7 +28,8 @@ export function CapitalAndGovernance({ intel, displayUnit }: CapitalAndGovernanc
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Directors */}
         {intel.hasAnyDirectors && (
-          <div className="flex flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+          <Reveal delayMs={40} className="h-full">
+          <div className="card-lift flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <UserCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
               <h3 className="text-sm font-semibold text-slate-900">Board &amp; Directors</h3>
@@ -72,11 +74,13 @@ export function CapitalAndGovernance({ intel, displayUnit }: CapitalAndGovernanc
               ))}
             </ul>
           </div>
+          </Reveal>
         )}
 
         {/* Equity & Shareholders */}
         {intel.hasAnyEquity && (
-          <div className="flex flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+          <Reveal delayMs={100} className="h-full">
+          <div className="card-lift flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <Building2 className="h-4 w-4 text-teal-700" aria-hidden="true" />
               <h3 className="text-sm font-semibold text-slate-900">Equity &amp; Ownership</h3>
@@ -125,11 +129,13 @@ export function CapitalAndGovernance({ intel, displayUnit }: CapitalAndGovernanc
               </div>
             )}
           </div>
+          </Reveal>
         )}
 
         {/* Loans / Charges */}
         {intel.hasAnyLoans && (
-          <div className="flex flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
+          <Reveal delayMs={160} className="h-full">
+          <div className="card-lift flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
               <Landmark className="h-4 w-4 text-teal-700" aria-hidden="true" />
               <h3 className="text-sm font-semibold text-slate-900">Borrowings &amp; Charges</h3>
@@ -205,6 +211,7 @@ export function CapitalAndGovernance({ intel, displayUnit }: CapitalAndGovernanc
               ))}
             </div>
           </div>
+          </Reveal>
         )}
       </div>
     </section>

@@ -89,7 +89,7 @@ export function App() {
         onOpenDatasetModal={() => setModalOpen(true)}
       />
 
-      <main className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl space-y-10 overflow-x-clip px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <ExecutiveSummary
           intel={intel}
           displayUnit={displayUnit}
