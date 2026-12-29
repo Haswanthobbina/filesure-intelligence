@@ -32,3 +32,8 @@ Thumbs.db
 
 # Local AI tool artifacts (keep actual chat exports only if user intentionally commits ai-chats/)
 .cache/
+
+# Vercel CLI metadata
+.vercel/
+
+.vercel

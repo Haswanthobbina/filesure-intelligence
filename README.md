@@ -146,4 +146,6 @@ Original AI conversation exports should be saved separately inside an `ai-chats/
 
 ## Deployment
 
-Not yet deployed. Intended platform: **Vercel** (static Vite build). Deployment URL will be added here after deployment is approved and verified.
+- **Live URL (Vercel Production):** https://filesure-zeta.vercel.app
+- **Platform:** Vercel (static Vite build, auto-linked to `Haswanthobbina/filesure-intelligence`)
+- **Public Verification:** Confirmed `200 OK` without authentication for both `/` and `/filings.json` (3,164 bytes).
