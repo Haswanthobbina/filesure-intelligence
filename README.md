@@ -119,7 +119,14 @@ On every push to `main` and every pull request targeting `main`, GitHub Actions 
 4. `npm test`
 5. `npm run build`
 
-To view results on GitHub: open `https://github.com/Haswanthobbina/<repo-name>/actions`.
+To view results on GitHub: open `https://github.com/Haswanthobbina/filesure-intelligence/actions`.
+
+---
+
+## Documentation Artifacts
+
+- **Professional Project Report:** [`docs/FileSure_Project_Report.pdf`](./docs/FileSure_Project_Report.pdf) (5-page A4 engineering & data-quality report)
+- **Walkthrough Presentation Deck:** [`docs/FileSure_Interview_Presentation.pdf`](./docs/FileSure_Interview_Presentation.pdf) (12-slide 16:9 architecture & interview guide)
 
 ---
 
