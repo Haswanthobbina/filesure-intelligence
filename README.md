@@ -138,9 +138,12 @@ To view results on GitHub: open `https://github.com/Haswanthobbina/filesure-inte
 
 ---
 
-## AI-Assisted Development Note
+## AI-Assisted Development & Shareable Conversation Link
 
-Original AI conversation exports should be saved separately inside an `ai-chats/` folder before submission, preserving actual prompts and responses verbatim.
+Actual, verbatim AI conversation transcripts are stored separately inside [`ai-chats/`](./ai-chats/) without rewriting or fabricating prompts or responses:
+
+- **Direct Shareable AI Conversation Link:** https://github.com/Haswanthobbina/filesure-intelligence/blob/main/ai-chats/01-build-session.md
+- **AI Chats Folder:** [`ai-chats/README.md`](./ai-chats/README.md)
 
 ---
 
